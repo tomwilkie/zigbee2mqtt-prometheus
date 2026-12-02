@@ -96,8 +96,10 @@ log "zigbee2mqtt: pinning zigbee-herdsman to $ZH_SHA"
             .filter((l) => !l.trimStart().replace(/^"/, "").startsWith(prefix));
         let i = lines.indexOf("allowBuilds:");
         if (i === -1) process.exit(0);
-        while (lines[i + 1]?.startsWith("  ")) i++;
-        lines.splice(i + 1, 0, `  "${prefix}${process.argv[1]}": true`);
+        // Match the indentation of the existing entries: upstream has changed it before.
+        const indent = lines[i + 1]?.match(/^ +/)?.[0] ?? "  ";
+        while (lines[i + 1]?.startsWith(" ")) i++;
+        lines.splice(i + 1, 0, `${indent}"${prefix}${process.argv[1]}": true`);
         fs.writeFileSync(file, lines.join("\n"));
     ' "$ZH_SHA"
     pnpm install --config.confirmModulesPurge=false

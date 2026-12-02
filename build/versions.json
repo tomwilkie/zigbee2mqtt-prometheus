@@ -1,16 +1,16 @@
 {
     "_comment": "The upstream versions the published add-on is built from: what scripts/check-updates.sh compares against. Written by scripts/build-push.sh on a successful push; upstream_addon is maintained by hand when the re-sync in README's 'Notes on the image build' is done. The add-on's own version lives in zigbee2mqtt-prometheus/config.json.",
     "zigbee2mqtt": {
-        "tag": "2.14.3",
-        "fork_sha": "1e533e0a77015a1c3fbb2950f67b96b426fac4da"
+        "tag": "2.14.4",
+        "fork_sha": "36489a19544c11ef99d2aa8b9b0039ce674eea3e"
     },
     "zigbee_herdsman": {
-        "tag": "v11.2.0",
-        "fork_sha": "95e914ea5d9e9cdcf9ffd350ae89f7156942998c"
+        "tag": "v11.3.0",
+        "fork_sha": "04181d8962883a610ba3c11e481e08539e9fc3bf"
     },
-    "base_image": "ghcr.io/zigbee2mqtt/zigbee2mqtt-amd64:2.14.3-1",
+    "base_image": "ghcr.io/zigbee2mqtt/zigbee2mqtt-amd64:2.14.4-1",
     "upstream_addon": {
-        "zigbee2mqtt/config.json": "92c4f1bc2f156fcfe7ae24b648fc942104ce287b",
+        "zigbee2mqtt/config.json": "60086166cc5b2c4ea1308f536c8fc5f845d0c228",
         "zigbee2mqtt/DOCS.md": "deced45412c47b54703799023d2d1ecd7ac681f8"
     }
 }
