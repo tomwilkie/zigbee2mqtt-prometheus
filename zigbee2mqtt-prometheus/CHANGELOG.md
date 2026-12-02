@@ -6,6 +6,19 @@ Versions follow the upstream Zigbee2MQTT release this build is based on, suffixe
 commit of [tomwilkie/zigbee2mqtt@prometheus-extension](https://github.com/tomwilkie/zigbee2mqtt/tree/prometheus-extension):
 `X.Y.Z-<sha>`, plus a `-N` add-on revision when the packaging changes without the fork moving.
 
+## 2.14.4-36489a19
+
+- Zigbee2MQTT 2.14.3 → 2.14.4, and zigbee-herdsman v11.2.0 → v11.3.0, the version 2.14.4 pins.
+  No new `breaking_versions` entry, so this is a normal update. The herdsman commit rebased
+  cleanly. The exporter commit only conflicted in `package.json`, where upstream bumped
+  neighbouring dependencies; its code is unchanged and its 35 tests pass, along with the rest of
+  the z2m suite (917).
+- Zigbee2MQTT re-indented `pnpm-workspace.yaml` to four spaces. `scripts/rebase.sh` now matches
+  the indentation already in the file when it allow-lists the pinned zigbee-herdsman commit,
+  rather than assuming two spaces.
+- The add-on definition's only upstream change is its version
+  ([hassio-zigbee2mqtt@60086166](https://github.com/zigbee2mqtt/hassio-zigbee2mqtt/commits/60086166cc5b2c4ea1308f536c8fc5f845d0c228/zigbee2mqtt/config.json)).
+
 ## 2.14.3-1e533e0a
 
 - Zigbee2MQTT 2.14.2 → 2.14.3, and zigbee-herdsman v10.10.0 → v11.2.0, the version 2.14.3 pins.
