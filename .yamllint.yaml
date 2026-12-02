@@ -1,0 +1,14 @@
+---
+extends: default
+
+# Skips the fork checkouts in src/ and the dev stack's runtime state.
+ignore-from-file: .gitignore
+
+rules:
+  # Workflow scripts and comments are prose; wrapping them hurts.
+  line-length: disable
+  # Some files start with "---" and some don't; both are fine.
+  document-start: disable
+  # GitHub Actions uses "on:" as a key.
+  truthy:
+    check-keys: false

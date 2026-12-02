@@ -1,0 +1,10 @@
+{
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "The add-on base image follows the Zigbee2MQTT release; scripts/check-updates.sh and scripts/build-push.sh own it",
+      "matchPackageNames": ["ghcr.io/zigbee2mqtt/zigbee2mqtt-amd64"],
+      "enabled": false
+    }
+  ]
+}

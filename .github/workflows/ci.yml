@@ -1,0 +1,82 @@
+---
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  addon-lint:
+    name: Lint add-on config
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: frenck/action-addon-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98  # v2.21.3
+        with:
+          path: ./zigbee2mqtt-prometheus
+
+  lint:
+    name: YAML, shell and add-on checks
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.15.2"
+      - name: Install linters
+        run: pip install -r .github/requirements-lint.txt
+      - name: yamllint
+        run: yamllint --strict --format github .
+      - name: shellcheck
+        run: shellcheck scripts/*.sh scripts/lib/*.sh build/rootfs/*.sh .github/scripts/*.sh
+      - name: Check versions and changelog
+        run: .github/scripts/check-addon.sh
+
+  hadolint:
+    name: Lint Dockerfile
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387  # v3.5.0
+        with:
+          dockerfile: build/Dockerfile
+
+  build:
+    name: Build add-on image (amd64)
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # Build from the fork commit and base image the published add-on is
+      # pinned to, so a PR that moves build/versions.json is built as it
+      # would be released.
+      - name: Read pinned versions
+        id: pins
+        run: |
+          echo "fork_sha=$(jq -r .zigbee2mqtt.fork_sha build/versions.json)" >> "$GITHUB_OUTPUT"
+          echo "base_image=$(jq -r .base_image build/versions.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: tomwilkie/zigbee2mqtt
+          ref: ${{ steps.pins.outputs.fork_sha }}
+          path: src/zigbee2mqtt
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
+        with:
+          package_json_file: src/zigbee2mqtt/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: "24"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      # The same script used to publish, with NO_PUSH so nothing is pushed.
+      - name: Build
+        run: scripts/build-push.sh
+        env:
+          NO_PUSH: "1"
+          ADDON_IMAGE: ${{ steps.pins.outputs.base_image }}

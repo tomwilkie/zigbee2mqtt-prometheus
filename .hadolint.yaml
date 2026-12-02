@@ -1,0 +1,12 @@
+---
+ignored:
+  # The base image is the ADDON_IMAGE build arg, which carries its own tag.
+  - DL3006
+  # pnpm's version comes from the fork's package.json "packageManager".
+  - DL3016
+  # Build tools follow the pinned base image's Alpine release.
+  - DL3018
+  # "addon" is a named build context, not a stage; see scripts/build-push.sh.
+  - DL3022
+  # The find output is a list of directories for rm, split on purpose.
+  - SC2046
