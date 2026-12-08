@@ -6,7 +6,6 @@
   "uart": true,
   "udev": true,
   "url": "https://github.com/tomwilkie/zigbee2mqtt-prometheus",
-  "startup": "application",
   "services": [
     "mqtt:need"
   ],
