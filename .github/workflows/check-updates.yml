@@ -30,7 +30,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       LABEL: upstream-update
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Check upstream
         id: check
