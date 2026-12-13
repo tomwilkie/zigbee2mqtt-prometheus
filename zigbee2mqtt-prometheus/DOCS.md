@@ -104,14 +104,19 @@ join it in with `on (ieee_address) group_left(friendly_name)`.
 | `zigbee2mqtt_device_availability` | gauge | `ieee_address` |
 | `zigbee2mqtt_device_last_seen_timestamp_seconds` | gauge | `ieee_address` |
 | `zigbee2mqtt_device_messages_received_total` | counter | `ieee_address` |
-| `zigbee2mqtt_device_messages_sent_total` | counter | `ieee_address` |
+| `zigbee2mqtt_device_messages_sent_total` | counter | `ieee_address`, `status` |
 | `zigbee2mqtt_device_messages_failed_total` | counter | `ieee_address`, `reason` |
 | `zigbee2mqtt_device_joins_total` | counter | `ieee_address` |
 | `zigbee2mqtt_device_leaves_total` | counter | `ieee_address` |
 | `zigbee2mqtt_device_announces_total` | counter | `ieee_address` |
 | `zigbee2mqtt_device_network_address_changes_total` | counter | `ieee_address` |
 | `zigbee2mqtt_adapter_send_duration_seconds` | histogram | `type`, `status` |
-| `zigbee2mqtt_adapter_retries_total` | counter | `adapter_type`, `reason` |
+| `zigbee2mqtt_adapter_retries_total` | counter | `adapter_type`, `reason`, `ieee_address` |
+| `zigbee2mqtt_adapter_data_confirms_total` | counter | `adapter_type`, `status`, `ieee_address` |
+| `zigbee2mqtt_adapter_send_queue_length` | histogram | `adapter_type` |
+| `zigbee2mqtt_adapter_route_indications_total` | counter | `adapter_type`, `type` |
+| `zigbee2mqtt_adapter_source_route_relays` | histogram | `adapter_type` |
+| `zigbee2mqtt_adapter_route_discoveries_total` | counter | `adapter_type` |
 | `zigbee2mqtt_adapter_receive_zcl_payload_total` | counter | `cluster_id`, `was_broadcast` |
 | `zigbee2mqtt_adapter_receive_zdo_response_total` | counter | `cluster_id` |
 | `zigbee2mqtt_request_queue_length` | gauge | `ieee_address`, `endpoint_id` |

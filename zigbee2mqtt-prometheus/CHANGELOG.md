@@ -6,6 +6,28 @@ Versions follow the upstream Zigbee2MQTT release this build is based on, suffixe
 commit of [tomwilkie/zigbee2mqtt@prometheus-extension](https://github.com/tomwilkie/zigbee2mqtt/tree/prometheus-extension):
 `X.Y.Z-<sha>`, plus a `-N` add-on revision when the packaging changes without the fork moving.
 
+## 2.14.4-c1b04479
+
+- `zigbee2mqtt_device_availability` now reports the state that Zigbee2MQTT's availability check
+  last published, so it matches Home Assistant. It no longer drops to 0 for quiet routers between
+  the timeout and the ping that refreshes them. Devices with availability turned off no longer
+  have a series. ([#8](https://github.com/tomwilkie/zigbee2mqtt-prometheus/issues/8))
+- `zigbee2mqtt_device_messages_sent_total` has a `status` label (`success` or `failure`). Use
+  `sum without (status)` for the old totals.
+  ([#9](https://github.com/tomwilkie/zigbee2mqtt-prometheus/issues/9))
+- `zigbee2mqtt_adapter_retries_total` has an `ieee_address` label, empty when the adapter doesn't
+  know the device. ([#10](https://github.com/tomwilkie/zigbee2mqtt-prometheus/issues/10))
+- New Z-Stack metrics:
+  - `zigbee2mqtt_adapter_data_confirms_total{adapter_type, status, ieee_address}`: every data
+    confirm, including successes and the last attempt; `TIMEOUT` when none arrived.
+    ([#22](https://github.com/tomwilkie/zigbee2mqtt-prometheus/issues/22))
+  - `zigbee2mqtt_adapter_send_queue_length`: the send queue's depth as each unicast send starts,
+    including the send itself. ([#23](https://github.com/tomwilkie/zigbee2mqtt-prometheus/issues/23))
+  - `zigbee2mqtt_adapter_route_indications_total{adapter_type, type}` (`source_route` or
+    `many_to_one`), `zigbee2mqtt_adapter_source_route_relays` (relays on each source route) and
+    `zigbee2mqtt_adapter_route_discoveries_total`.
+    ([#24](https://github.com/tomwilkie/zigbee2mqtt-prometheus/issues/24))
+
 ## 2.14.4-36489a19
 
 - Zigbee2MQTT 2.14.3 → 2.14.4, and zigbee-herdsman v11.2.0 → v11.3.0, the version 2.14.4 pins.
