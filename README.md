@@ -3,6 +3,8 @@
     <h1>Zigbee2MQTT with Prometheus metrics</h1>
 </div>
 
+[![CI](https://github.com/tomwilkie/zigbee2mqtt-prometheus/actions/workflows/ci.yml/badge.svg)](https://github.com/tomwilkie/zigbee2mqtt-prometheus/actions/workflows/ci.yml)
+
 A Home Assistant add-on repository publishing a build of [Zigbee2MQTT](https://www.zigbee2mqtt.io/)
 that exports Prometheus metrics about your Zigbee network.
 
