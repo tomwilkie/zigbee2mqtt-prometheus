@@ -138,12 +138,12 @@ API — an API hiccup there is indistinguishable from "the user turned the expor
 3. **Build and push the image** (amd64 only):
 
    ```sh
-   scripts/build-push.sh              # tags <z2m-version>-<short-sha>
+   scripts/build-push.sh              # tags <z2m-version>.<build>, e.g. 2.14.4.1
    ```
 
 4. **Publish the add-on update**: bump `version` in
    [`zigbee2mqtt-prometheus/config.json`](zigbee2mqtt-prometheus/config.json) to the new tag, add a
-   `CHANGELOG.md` entry, commit and push — including
+   `CHANGELOG.md` entry that names the fork commit, commit and push — including
    [`build/versions.json`](build/versions.json), which `build-push.sh` rewrote in step 3 and which
    is what stops the daily check from re-reporting the release you just shipped. Home Assistant picks the update up (**⋮ → Check for
    updates** to refresh sooner).

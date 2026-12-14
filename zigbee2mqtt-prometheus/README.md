@@ -25,6 +25,7 @@ an existing installation. Only one app may own the USB coordinator at a time.
 
 ### Updating
 
-The app version tracks the upstream Zigbee2MQTT release it is built from, suffixed with the fork
-commit: e.g. `2.13.0-1e1df702`. Updates appear in the HA UI when a new image is published; use
+The app version tracks the upstream Zigbee2MQTT release it is built from, followed by a build
+number that counts up from 1 for each release: e.g. `2.14.4.1`. The changelog names the fork
+commit each build is made from. Updates appear in the HA UI when a new image is published; use
 **⋮ → Check for updates** in the app store to refresh sooner.

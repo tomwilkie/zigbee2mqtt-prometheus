@@ -2,9 +2,16 @@
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
-Versions follow the upstream Zigbee2MQTT release this build is based on, suffixed with the short
-commit of [tomwilkie/zigbee2mqtt@prometheus-extension](https://github.com/tomwilkie/zigbee2mqtt/tree/prometheus-extension):
-`X.Y.Z-<sha>`, plus a `-N` add-on revision when the packaging changes without the fork moving.
+Versions follow the upstream Zigbee2MQTT release this build is based on, followed by a build
+number that counts up from 1 for each release: `X.Y.Z.N`. Each entry names the commit of
+[tomwilkie/zigbee2mqtt@prometheus-extension](https://github.com/tomwilkie/zigbee2mqtt/tree/prometheus-extension)
+it is built from. Versions up to 2.14.4-c1b04479 were `X.Y.Z-<sha>`.
+
+## 2.14.4.1
+
+- The same build as 2.14.4-c1b04479, renumbered so that Home Assistant offers it as an update. Home
+  Assistant reads `-c1b04479` as a pre-release tag and compares the hashes as text, so it didn't
+  count 2.14.4-c1b04479 as newer than 2.14.4-36489a19. Built from fork commit `c1b04479`.
 
 ## 2.14.4-c1b04479
 
