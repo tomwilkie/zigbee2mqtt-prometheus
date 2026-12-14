@@ -2,6 +2,9 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "group:allNonMajor", ":semanticCommits"],
   "minimumReleaseAge": "3 days",
   "schedule": ["* * * * 1,3,5"],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "packageRules": [
     {
       "description": "The add-on base image follows the Zigbee2MQTT release; scripts/check-updates.sh and scripts/build-push.sh own it",
