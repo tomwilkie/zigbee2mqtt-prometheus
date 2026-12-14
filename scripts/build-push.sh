@@ -2,8 +2,8 @@
 #
 # Build and push the add-on image from the zigbee2mqtt fork checkout in src/.
 #
-#   scripts/build-push.sh                     # tag derived from the checkout: <version>-<sha>
-#   scripts/build-push.sh 2.13.0-dd6a6b19     # explicit tag
+#   scripts/build-push.sh                     # tag: the next <version>.<build> after config.json's
+#   scripts/build-push.sh 2.13.0.2            # explicit tag
 #   NO_PUSH=1 scripts/build-push.sh           # build locally, don't push
 #   ADDON_IMAGE=... scripts/build-push.sh     # override the base image
 #
@@ -28,7 +28,20 @@ die() { printf '\n\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 [[ -d $SRC ]] || die "$SRC not found — run scripts/rebase.sh first."
 
 Z2M_VERSION=$(node -p "require('./$SRC/package.json').version")
-TAG=${1:-$Z2M_VERSION-$(git -C $SRC rev-parse --short HEAD)}
+
+# The tag is <z2m-version>.<build>: the build number counts up from 1 for each Zigbee2MQTT release.
+# Not <version>-<sha>: Home Assistant reads a -suffix as a pre-release tag and compares commit
+# hashes as strings, so it doesn't offer the update.
+if [[ -n ${1:-} ]]; then
+    TAG=$1
+else
+    CURRENT=$(node -p "require('./zigbee2mqtt-prometheus/config.json').version")
+    BUILD=1
+    if [[ $CURRENT =~ ^"$Z2M_VERSION"\.([0-9]+)$ ]]; then
+        BUILD=$((BASH_REMATCH[1] + 1))
+    fi
+    TAG=$Z2M_VERSION.$BUILD
+fi
 
 # Base image: the official *stable* add-on image for this Zigbee2MQTT release. Tags are
 # <version>-<addon-revision> (e.g. 2.13.0-1); pick the highest revision published for our version
@@ -94,7 +107,8 @@ Pushed (or built) $REPO:$TAG
 
 Next:
   - bump "version" in zigbee2mqtt-prometheus/config.json to $TAG
-  - add a zigbee2mqtt-prometheus/CHANGELOG.md entry
+  - add a zigbee2mqtt-prometheus/CHANGELOG.md entry naming the fork commit,
+    $(git -C $SRC rev-parse --short HEAD)
   - commit + push this repo (including build/versions.json, updated above); Home Assistant
     will then offer the update
 EOF
